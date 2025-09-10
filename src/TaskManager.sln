@@ -1,6 +1,12 @@
-﻿
+
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskManager.Web", "TaskManager.Web\TaskManager.Web.csproj", "{D8C471DA-75E1-4AD3-A355-3892D4396286}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskManager.Core", "TaskManager.Core\TaskManager.Core.csproj", "{0664FDC7-2F0E-4B62-AEDA-485414DF3962}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskManager.Application", "TaskManager.Application\TaskManager.Application.csproj", "{DE226AD8-5136-4F18-B0E4-049E7D84675C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskManager.Infrastructure", "TaskManager.Infrastructure\TaskManager.Infrastructure.csproj", "{91CDDF27-FB97-4E44-A908-8C438C4D9EEE}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -12,7 +18,19 @@ Global
 		{D8C471DA-75E1-4AD3-A355-3892D4396286}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D8C471DA-75E1-4AD3-A355-3892D4396286}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D8C471DA-75E1-4AD3-A355-3892D4396286}.Release|Any CPU.Build.0 = Release|Any CPU
-	EndGlobalSection
+		{0664FDC7-2F0E-4B62-AEDA-485414DF3962}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0664FDC7-2F0E-4B62-AEDA-485414DF3962}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0664FDC7-2F0E-4B62-AEDA-485414DF3962}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0664FDC7-2F0E-4B62-AEDA-485414DF3962}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DE226AD8-5136-4F18-B0E4-049E7D84675C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DE226AD8-5136-4F18-B0E4-049E7D84675C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DE226AD8-5136-4F18-B0E4-049E7D84675C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DE226AD8-5136-4F18-B0E4-049E7D84675C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{91CDDF27-FB97-4E44-A908-8C438C4D9EEE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{91CDDF27-FB97-4E44-A908-8C438C4D9EEE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{91CDDF27-FB97-4E44-A908-8C438C4D9EEE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{91CDDF27-FB97-4E44-A908-8C438C4D9EEE}.Release|Any CPU.Build.0 = Release|Any CPU
+		lobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
