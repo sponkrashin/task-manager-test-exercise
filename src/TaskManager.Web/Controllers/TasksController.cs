@@ -68,4 +68,17 @@ public class TasksController(IMediator mediator) : ControllerBase
         await mediator.Send(command, this.HttpContext.RequestAborted);
         return this.NoContent();
     }
+
+    [HttpPost("add-relationship")]
+    public async Task<IActionResult> AddRelationship([FromBody] AddRelationshipRequest request)
+    {
+        var command = new AddTaskRelationshipCommand
+        {
+            TaskId = request.TaskId,
+            RelatedToId = request.RelatedToId,
+            Relationship = request.Relationship,
+        };
+        var result = await mediator.Send(command, this.HttpContext.RequestAborted);
+        return this.Created((string?)null, result);
+    }
 }

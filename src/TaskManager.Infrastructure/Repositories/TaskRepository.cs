@@ -83,8 +83,8 @@ public class TaskRepository : ITaskRepository
 
     public async Task<TaskRelationship?> AddRelationship(Guid taskId, Guid relatedToId, string relationship, CancellationToken cancellationToken = default)
     {
-        var taskExists = await this.databaseContext.TaskRelationships.AnyAsync(x => x.TaskId == taskId, cancellationToken);
-        var relatedToExists = await this.databaseContext.TaskRelationships.AnyAsync(x => x.RelatedToId == relatedToId, cancellationToken);
+        var taskExists = await this.databaseContext.Tasks.AnyAsync(x => x.Id == taskId, cancellationToken);
+        var relatedToExists = await this.databaseContext.Tasks.AnyAsync(x => x.Id == relatedToId, cancellationToken);
         if (!taskExists || !relatedToExists)
         {
             return null;
