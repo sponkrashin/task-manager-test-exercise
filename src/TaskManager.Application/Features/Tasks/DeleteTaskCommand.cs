@@ -17,7 +17,7 @@ public class DeleteTaskCommendValidator : AbstractValidator<DeleteTaskCommand>
     }
 }
 
-internal class DeleteTaskHandler(ITaskRepository repository) : IRequestHandler<DeleteTaskCommand>
+public class DeleteTaskHandler(ITaskRepository repository) : IRequestHandler<DeleteTaskCommand>
 {
     public async Task Handle(DeleteTaskCommand request, CancellationToken cancellationToken)
     {

@@ -22,7 +22,7 @@ public class DeleteTaskRelationshipCommandValidator : AbstractValidator<DeleteTa
     }
 }
 
-internal class DeleteTaskRelationshipCommandHandler(ITaskRelationshipRepository repository) : IRequestHandler<DeleteTaskRelationshipCommand>
+public class DeleteTaskRelationshipCommandHandler(ITaskRelationshipRepository repository) : IRequestHandler<DeleteTaskRelationshipCommand>
 {
     public async Task Handle(DeleteTaskRelationshipCommand request, CancellationToken cancellationToken)
     {

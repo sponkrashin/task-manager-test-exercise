@@ -31,7 +31,7 @@ public class CreateTaskCommendValidator : AbstractValidator<CreateTaskCommand>
     }
 }
 
-internal class CreateTaskHandler(ITaskRepository repository) : IRequestHandler<CreateTaskCommand, Guid>
+public class CreateTaskHandler(ITaskRepository repository) : IRequestHandler<CreateTaskCommand, Guid>
 {
     public async Task<Guid> Handle(CreateTaskCommand request, CancellationToken cancellationToken)
     {

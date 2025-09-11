@@ -33,7 +33,7 @@ public class UpdateTaskCommendValidator : AbstractValidator<UpdateTaskCommand>
     }
 }
 
-internal class UpdateTaskHandler(ITaskRepository repository) : IRequestHandler<UpdateTaskCommand>
+public class UpdateTaskHandler(ITaskRepository repository) : IRequestHandler<UpdateTaskCommand>
 {
     public async Task Handle(UpdateTaskCommand request, CancellationToken cancellationToken)
     {

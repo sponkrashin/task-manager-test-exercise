@@ -9,7 +9,7 @@ using TaskManager.Core.Interfaces;
 
 public record GetTaskByIdQuery(Guid Id) : IRequest<TaskReadModel>;
 
-internal class GetTaskByIdHandler(ITaskRepository repository) : IRequestHandler<GetTaskByIdQuery, TaskReadModel>
+public class GetTaskByIdHandler(ITaskRepository repository) : IRequestHandler<GetTaskByIdQuery, TaskReadModel>
 {
     public async Task<TaskReadModel> Handle(GetTaskByIdQuery request, CancellationToken cancellationToken)
     {
