@@ -6,11 +6,11 @@ using TaskManager.Application.Models;
 using TaskManager.Core.Interfaces;
 using TaskManager.Core.Exceptions;
 
-public record GetTaskByIdQuery(Guid Id) : IRequest<TaskDto>;
+public record GetTaskByIdQuery(Guid Id) : IRequest<TaskReadModel>;
 
-internal class GetTaskByIdHandler(ITaskRepository repository) : IRequestHandler<GetTaskByIdQuery, TaskDto>
+internal class GetTaskByIdHandler(ITaskRepository repository) : IRequestHandler<GetTaskByIdQuery, TaskReadModel>
 {
-    public async Task<TaskDto> Handle(GetTaskByIdQuery request, CancellationToken cancellationToken)
+    public async Task<TaskReadModel> Handle(GetTaskByIdQuery request, CancellationToken cancellationToken)
     {
         var task = await repository.GetByIdAsync(request.Id, cancellationToken);
         if (task is null)
@@ -18,7 +18,7 @@ internal class GetTaskByIdHandler(ITaskRepository repository) : IRequestHandler<
             throw new NotFoundException($"Task with Id {request.Id} is not found");
         }
 
-        return new TaskDto
+        return new TaskReadModel
         {
             Id = task.Id,
             Title = task.Title,

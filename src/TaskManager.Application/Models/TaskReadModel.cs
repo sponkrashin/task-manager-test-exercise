@@ -2,7 +2,7 @@
 
 using TaskManager.Core.Entities;
 
-public record TaskDto
+public record TaskReadModel
 {
     public Guid Id { get; set; }
     public string Title { get; set; } = null!;
