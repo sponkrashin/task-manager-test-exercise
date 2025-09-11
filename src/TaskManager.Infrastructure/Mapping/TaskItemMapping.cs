@@ -37,8 +37,6 @@ public static class TaskItemMapping
             Status = task.Status,
             Priority = task.Priority,
             ParentId = task.Parent?.Id,
-            Subtasks = task.Subtasks?.Select(ToEntity).ToArray() ?? [],
-            RelatedTasks = task.RelatedTasks?.Select(TaskRelationshipMapping.ToEntity).ToArray() ?? [],
         };
     }
 }

@@ -21,10 +21,12 @@ internal class DeleteTaskHandler(ITaskRepository repository) : IRequestHandler<D
 {
     public async Task Handle(DeleteTaskCommand request, CancellationToken cancellationToken)
     {
-        var success = await repository.Delete(request.Id, cancellationToken);
-        if (!success)
+        var taskExists = await repository.Exists(request.Id, cancellationToken);
+        if (!taskExists)
         {
-            throw new NotFoundException($"Task with Id {request.Id} is not found");
+            throw new NotFoundException($"Task with id {request.Id} is not found");
         }
+
+        await repository.Delete(request.Id, cancellationToken);
     }
 }

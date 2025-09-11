@@ -26,10 +26,12 @@ internal class DeleteTaskRelationshipCommandHandler(ITaskRelationshipRepository 
 {
     public async Task Handle(DeleteTaskRelationshipCommand request, CancellationToken cancellationToken)
     {
-        var success = await repository.DeleteRelationship(request.TaskId, request.RelatedToId, cancellationToken);
-        if (!success)
+        var relationshipExists = await repository.Exists(request.TaskId, request.RelatedToId, cancellationToken);
+        if (!relationshipExists)
         {
-            throw new NotFoundException($"Task relationship with TaskId {request.TaskId} and RelatedToId {request.RelatedToId} is not found");
+            throw new NotFoundException($"Relationship between task with id {request.TaskId} and task with id {request.RelatedToId} is not found");
         }
+
+        await repository.Delete(request.TaskId, request.RelatedToId, cancellationToken);
     }
 }

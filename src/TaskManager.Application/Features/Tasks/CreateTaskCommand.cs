@@ -4,6 +4,7 @@ using FluentValidation;
 
 using MediatR;
 
+using TaskManager.Application.Exceptions;
 using TaskManager.Core.Entities;
 using TaskManager.Core.Interfaces;
 
@@ -34,6 +35,14 @@ internal class CreateTaskHandler(ITaskRepository repository) : IRequestHandler<C
 {
     public async Task<Guid> Handle(CreateTaskCommand request, CancellationToken cancellationToken)
     {
+        var parentTaskExists = request.ParentId is not null
+            ? await repository.Exists(request.ParentId.Value, cancellationToken)
+            : true;
+        if (!parentTaskExists)
+        {
+            throw new NotFoundException($"Parent task with id {request.ParentId} is not found");
+        }
+
         var task = new TaskItem
         {
             Title = request.Title,

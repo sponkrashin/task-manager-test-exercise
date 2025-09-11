@@ -24,7 +24,7 @@ public class TaskRepository : ITaskRepository
         return entities.Select(x => x.ToModel());
     }
 
-    public async Task<TaskItem?> GetById(Guid id, CancellationToken cancellationToken)
+    public async Task<TaskItem> GetById(Guid id, CancellationToken cancellationToken)
     {
         var entity = await this.databaseContext.Tasks
             .AsNoTracking()
@@ -32,8 +32,8 @@ public class TaskRepository : ITaskRepository
             .Include(x => x.Subtasks)
             .Include(x => x.RelatedTasks!)
             .ThenInclude(x => x.RelatedTo)
-            .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
-        return entity?.ToModel(true);
+            .FirstAsync(x => x.Id == id, cancellationToken);
+        return entity.ToModel(true);
     }
 
     public async Task<TaskItem> Add(TaskItem task, CancellationToken cancellationToken)
@@ -47,37 +47,32 @@ public class TaskRepository : ITaskRepository
         return entity.ToModel();
     }
 
-    public async Task<TaskItem?> Update(TaskItem task, CancellationToken cancellationToken)
+    public async Task<TaskItem> Update(TaskItem task, CancellationToken cancellationToken)
     {
         var existingTask = await this.databaseContext.Tasks
-            .FirstOrDefaultAsync(x => x.Id == task.Id, cancellationToken);
-        if (existingTask is null)
-        {
-            return null;
-        }
+            .FirstAsync(x => x.Id == task.Id, cancellationToken);
 
         existingTask.Title = task.Title;
         existingTask.Author = task.Author;
         existingTask.Assignee = task.Assignee;
         existingTask.Status = task.Status;
         existingTask.Priority = task.Priority;
+        existingTask.ParentId = task.Parent?.Id;
 
         await this.databaseContext.SaveChangesAsync(cancellationToken);
 
         return existingTask.ToModel();
     }
 
-    public async Task<bool> Delete(Guid id, CancellationToken cancellationToken)
+    public async Task Delete(Guid id, CancellationToken cancellationToken)
     {
-        var task = await this.databaseContext.Tasks.FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
-        if (task is null)
-        {
-            return false;
-        }
-
+        var task = await this.databaseContext.Tasks.FirstAsync(x => x.Id == id, cancellationToken);
         this.databaseContext.Tasks.Remove(task);
         await this.databaseContext.SaveChangesAsync(cancellationToken);
+    }
 
-        return true;
+    public Task<bool> Exists(Guid id, CancellationToken cancellationToken = default)
+    {
+        return this.databaseContext.Tasks.AnyAsync(x => x.Id == id, cancellationToken);
     }
 }

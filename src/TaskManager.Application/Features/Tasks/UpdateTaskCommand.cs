@@ -37,8 +37,8 @@ internal class UpdateTaskHandler(ITaskRepository repository) : IRequestHandler<U
 {
     public async Task Handle(UpdateTaskCommand request, CancellationToken cancellationToken)
     {
-        var task = await repository.GetById(request.Id, cancellationToken);
-        if (task is null)
+        var taskExists = await repository.Exists(request.Id, cancellationToken);
+        if (!taskExists)
         {
             throw new NotFoundException($"Task with Id {request.Id} is not found");
         }

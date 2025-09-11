@@ -4,7 +4,6 @@ using FluentValidation;
 
 using MediatR;
 
-using TaskManager.Application.Exceptions;
 using TaskManager.Application.Mapping;
 using TaskManager.Application.Models;
 using TaskManager.Core.Interfaces;
@@ -30,11 +29,14 @@ internal class AddTaskRelationshipCommandHandler(ITaskRelationshipRepository rep
 {
     public async Task<TaskRelationshipReadModel> Handle(AddTaskRelationshipCommand request, CancellationToken cancellationToken)
     {
-        var result = await repository.AddRelationship(request.TaskId, request.RelatedToId, request.Relationship, cancellationToken);
+        var relationshipExists = await repository.Exists(request.TaskId, request.RelatedToId, cancellationToken);
+        if (relationshipExists)
+        {
+            throw new ValidationException($"Relationship between task with id {request.TaskId} and task with id {request.RelatedToId} already exists");
+        }
 
-        return result is null
-            ? throw new NotFoundException($"Either Task with Id {request.TaskId} or Task with Id {request.RelatedToId} is not found")
-            : result.ToReadModel();
+        var result = await repository.Add(request.TaskId, request.RelatedToId, request.Relationship, cancellationToken);
+        return result.ToReadModel();
 
     }
 }

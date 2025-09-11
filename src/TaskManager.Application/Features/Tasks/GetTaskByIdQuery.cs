@@ -13,11 +13,13 @@ internal class GetTaskByIdHandler(ITaskRepository repository) : IRequestHandler<
 {
     public async Task<TaskReadModel> Handle(GetTaskByIdQuery request, CancellationToken cancellationToken)
     {
+        var taskExists = await repository.Exists(request.Id, cancellationToken);
+        if (!taskExists)
+        {
+            throw new NotFoundException($"Task with id {request.Id} is not found");
+        }
+
         var task = await repository.GetById(request.Id, cancellationToken);
-
-        return task is null
-            ? throw new NotFoundException($"Task with Id {request.Id} is not found")
-            : task.ToReadModel(true);
-
+        return task.ToReadModel(true);
     }
 }

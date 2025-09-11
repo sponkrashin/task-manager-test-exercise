@@ -16,15 +16,8 @@ public class TaskRelationshipRepository : ITaskRelationshipRepository
         this.databaseContext = databaseContext;
     }
 
-    public async Task<TaskRelationship?> AddRelationship(Guid taskId, Guid relatedToId, string relationship, CancellationToken cancellationToken = default)
+    public async Task<TaskRelationship> Add(Guid taskId, Guid relatedToId, string relationship, CancellationToken cancellationToken)
     {
-        var taskExists = await this.databaseContext.Tasks.AnyAsync(x => x.Id == taskId, cancellationToken);
-        var relatedToExists = await this.databaseContext.Tasks.AnyAsync(x => x.Id == relatedToId, cancellationToken);
-        if (!taskExists || !relatedToExists)
-        {
-            return null;
-        }
-
         var entity = new Entities.TaskRelationship
         {
             TaskId = taskId,
@@ -43,18 +36,18 @@ public class TaskRelationshipRepository : ITaskRelationshipRepository
         return entity.ToModel();
     }
 
-    public async Task<bool> DeleteRelationship(Guid taskId, Guid relatedToId, CancellationToken cancellationToken = default)
+    public async Task Delete(Guid taskId, Guid relatedToId, CancellationToken cancellationToken = default)
     {
         var relationship = await this.databaseContext.TaskRelationships
-            .FirstOrDefaultAsync(x => x.TaskId == taskId && x.RelatedToId == relatedToId, cancellationToken);
-        if (relationship is null)
-        {
-            return false;
-        }
+            .FirstAsync(x => x.TaskId == taskId && x.RelatedToId == relatedToId, cancellationToken);
 
         this.databaseContext.TaskRelationships.Remove(relationship);
         await this.databaseContext.SaveChangesAsync(cancellationToken);
+    }
 
-        return true;
+    public Task<bool> Exists(Guid taskId, Guid relatedToId, CancellationToken cancellationToken = default)
+    {
+        return this.databaseContext.TaskRelationships
+            .AnyAsync(x => x.TaskId == taskId && x.RelatedToId == relatedToId, cancellationToken);
     }
 }
