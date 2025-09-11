@@ -51,7 +51,6 @@ public class TaskRepository : ITaskRepository
         existingTask.Status = task.Status;
         existingTask.Priority = task.Priority;
 
-        this.databaseContext.Tasks.Update(task);
         await this.databaseContext.SaveChangesAsync(cancellationToken);
 
         return existingTask;

@@ -1,5 +1,6 @@
 ﻿namespace TaskManager.Infrastructure;
 
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -17,5 +18,17 @@ public static class DependencyInjection
         services.AddScoped<ITaskRepository, TaskRepository>();
 
         return services;
+    }
+
+    public static async Task SetUpInfrastructure(this IServiceProvider serviceProvider, bool isDevelopment)
+    {
+        if (!isDevelopment)
+        {
+            return;
+        }
+
+        using var scope = serviceProvider.CreateScope();
+        await using var databaseContext = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
+        await databaseContext.Database.MigrateAsync();
     }
 }

@@ -25,4 +25,6 @@ else
 
 app.MapControllers();
 
+await app.Services.SetUpInfrastructure(app.Environment.IsDevelopment());
+
 app.Run();
