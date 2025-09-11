@@ -2,6 +2,7 @@ namespace TaskManager.Web.Controllers;
 
 using MediatR;
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 using TaskManager.Application.Features.Tasks;
@@ -10,6 +11,7 @@ using TaskManager.Web.Models;
 
 [ApiController]
 [Route("api/tasks")]
+[Authorize]
 public class TasksController(IMediator mediator) : ControllerBase
 {
     [HttpGet]
