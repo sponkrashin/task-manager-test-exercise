@@ -7,7 +7,7 @@ using TaskManager.Core.Interfaces;
 
 public record GetAllTasksQuery : IRequest<IEnumerable<TaskDto>>;
 
-public class GetAllTasksHandler(ITaskRepository repository) : IRequestHandler<GetAllTasksQuery, IEnumerable<TaskDto>>
+internal class GetAllTasksHandler(ITaskRepository repository) : IRequestHandler<GetAllTasksQuery, IEnumerable<TaskDto>>
 {
     public async Task<IEnumerable<TaskDto>> Handle(GetAllTasksQuery request, CancellationToken cancellationToken)
     {

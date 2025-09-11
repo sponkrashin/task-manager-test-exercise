@@ -1,5 +1,7 @@
 namespace TaskManager.Application.Features.Tasks;
 
+using FluentValidation;
+
 using MediatR;
 
 using TaskManager.Core.Exceptions;
@@ -7,7 +9,15 @@ using TaskManager.Core.Interfaces;
 
 public record DeleteTaskCommand(Guid Id) : IRequest;
 
-public class DeleteTaskHandler(ITaskRepository repository) : IRequestHandler<DeleteTaskCommand>
+public class DeleteTaskCommendValidator : AbstractValidator<DeleteTaskCommand>
+{
+    public DeleteTaskCommendValidator()
+    {
+        this.RuleFor(x => x.Id).NotEmpty();
+    }
+}
+
+internal class DeleteTaskHandler(ITaskRepository repository) : IRequestHandler<DeleteTaskCommand>
 {
     public async Task Handle(DeleteTaskCommand request, CancellationToken cancellationToken)
     {

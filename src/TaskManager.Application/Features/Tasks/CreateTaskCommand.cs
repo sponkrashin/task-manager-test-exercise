@@ -1,5 +1,7 @@
 namespace TaskManager.Application.Features.Tasks;
 
+using FluentValidation;
+
 using MediatR;
 
 using TaskManager.Core.Entities;
@@ -14,7 +16,19 @@ public record CreateTaskCommand : IRequest<Guid>
     public TaskPriority Priority { get; init; }
 }
 
-public class CreateTaskHandler(ITaskRepository repository) : IRequestHandler<CreateTaskCommand, Guid>
+public class CreateTaskCommendValidator : AbstractValidator<CreateTaskCommand>
+{
+    public CreateTaskCommendValidator()
+    {
+        this.RuleFor(x => x.Title).NotEmpty().MaximumLength(250);
+        this.RuleFor(x => x.Author).NotEmpty().MaximumLength(100);
+        this.RuleFor(x => x.Assignee).NotEmpty().MaximumLength(100);
+        this.RuleFor(x => x.Status).IsInEnum();
+        this.RuleFor(x => x.Priority).IsInEnum();
+    }
+}
+
+internal class CreateTaskHandler(ITaskRepository repository) : IRequestHandler<CreateTaskCommand, Guid>
 {
     public async Task<Guid> Handle(CreateTaskCommand request, CancellationToken cancellationToken)
     {

@@ -8,7 +8,7 @@ using TaskManager.Core.Exceptions;
 
 public record GetTaskByIdQuery(Guid Id) : IRequest<TaskDto>;
 
-public class GetTaskByIdHandler(ITaskRepository repository) : IRequestHandler<GetTaskByIdQuery, TaskDto>
+internal class GetTaskByIdHandler(ITaskRepository repository) : IRequestHandler<GetTaskByIdQuery, TaskDto>
 {
     public async Task<TaskDto> Handle(GetTaskByIdQuery request, CancellationToken cancellationToken)
     {
