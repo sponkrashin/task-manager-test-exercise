@@ -22,7 +22,7 @@ namespace TaskManager.Infrastructure.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("TaskManager.Core.Entities.TaskItem", b =>
+            modelBuilder.Entity("TaskManager.Infrastructure.Entities.TaskItem", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -61,7 +61,7 @@ namespace TaskManager.Infrastructure.Migrations
                     b.ToTable("task_item", (string)null);
                 });
 
-            modelBuilder.Entity("TaskManager.Core.Entities.TaskRelationship", b =>
+            modelBuilder.Entity("TaskManager.Infrastructure.Entities.TaskRelationship", b =>
                 {
                     b.Property<Guid>("TaskId")
                         .HasColumnType("uuid")
@@ -83,24 +83,25 @@ namespace TaskManager.Infrastructure.Migrations
                     b.ToTable("task_relationship", (string)null);
                 });
 
-            modelBuilder.Entity("TaskManager.Core.Entities.TaskItem", b =>
+            modelBuilder.Entity("TaskManager.Infrastructure.Entities.TaskItem", b =>
                 {
-                    b.HasOne("TaskManager.Core.Entities.TaskItem", "Parent")
+                    b.HasOne("TaskManager.Infrastructure.Entities.TaskItem", "Parent")
                         .WithMany("Subtasks")
-                        .HasForeignKey("ParentId");
+                        .HasForeignKey("ParentId")
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.Navigation("Parent");
                 });
 
-            modelBuilder.Entity("TaskManager.Core.Entities.TaskRelationship", b =>
+            modelBuilder.Entity("TaskManager.Infrastructure.Entities.TaskRelationship", b =>
                 {
-                    b.HasOne("TaskManager.Core.Entities.TaskItem", "RelatedTo")
+                    b.HasOne("TaskManager.Infrastructure.Entities.TaskItem", "RelatedTo")
                         .WithMany()
                         .HasForeignKey("RelatedToId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("TaskManager.Core.Entities.TaskItem", "Task")
+                    b.HasOne("TaskManager.Infrastructure.Entities.TaskItem", "Task")
                         .WithMany("RelatedTasks")
                         .HasForeignKey("TaskId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -111,7 +112,7 @@ namespace TaskManager.Infrastructure.Migrations
                     b.Navigation("Task");
                 });
 
-            modelBuilder.Entity("TaskManager.Core.Entities.TaskItem", b =>
+            modelBuilder.Entity("TaskManager.Infrastructure.Entities.TaskItem", b =>
                 {
                     b.Navigation("RelatedTasks");
 

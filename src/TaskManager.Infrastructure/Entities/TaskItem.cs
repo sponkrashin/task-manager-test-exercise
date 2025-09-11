@@ -50,6 +50,7 @@ public class TaskEntityConfiguration : IEntityTypeConfiguration<TaskItem>
 
         entity.HasOne(x => x.Parent)
             .WithMany(x => x.Subtasks)
-            .HasForeignKey(x => x.ParentId);
+            .HasForeignKey(x => x.ParentId)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }

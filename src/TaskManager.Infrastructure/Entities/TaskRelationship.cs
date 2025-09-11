@@ -34,10 +34,12 @@ public class TaskRelationshipEntityConfiguration : IEntityTypeConfiguration<Task
 
         entity.HasOne(x => x.Task)
             .WithMany(x => x.RelatedTasks)
-            .HasForeignKey(x => x.TaskId);
+            .HasForeignKey(x => x.TaskId)
+            .OnDelete(DeleteBehavior.Cascade);
 
         entity.HasOne(x => x.RelatedTo)
             .WithMany()
-            .HasForeignKey(x => x.RelatedToId);
+            .HasForeignKey(x => x.RelatedToId)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }
