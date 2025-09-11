@@ -38,6 +38,9 @@ namespace TaskManager.Infrastructure.Migrations
                         .HasColumnType("varchar(100)")
                         .HasColumnName("author");
 
+                    b.Property<Guid?>("ParentId")
+                        .HasColumnType("uuid");
+
                     b.Property<int>("Priority")
                         .HasColumnType("integer")
                         .HasColumnName("priority");
@@ -53,7 +56,66 @@ namespace TaskManager.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ParentId");
+
                     b.ToTable("task_item", (string)null);
+                });
+
+            modelBuilder.Entity("TaskManager.Core.Entities.TaskRelationship", b =>
+                {
+                    b.Property<Guid>("TaskId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("task_id");
+
+                    b.Property<Guid>("RelatedToId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("related_to_id");
+
+                    b.Property<string>("Relationship")
+                        .IsRequired()
+                        .HasColumnType("varchar(100)")
+                        .HasColumnName("relationship");
+
+                    b.HasKey("TaskId", "RelatedToId");
+
+                    b.HasIndex("RelatedToId");
+
+                    b.ToTable("task_relationship", (string)null);
+                });
+
+            modelBuilder.Entity("TaskManager.Core.Entities.TaskItem", b =>
+                {
+                    b.HasOne("TaskManager.Core.Entities.TaskItem", "Parent")
+                        .WithMany("Subtasks")
+                        .HasForeignKey("ParentId");
+
+                    b.Navigation("Parent");
+                });
+
+            modelBuilder.Entity("TaskManager.Core.Entities.TaskRelationship", b =>
+                {
+                    b.HasOne("TaskManager.Core.Entities.TaskItem", "RelatedTo")
+                        .WithMany()
+                        .HasForeignKey("RelatedToId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("TaskManager.Core.Entities.TaskItem", "Task")
+                        .WithMany("RelatedTasks")
+                        .HasForeignKey("TaskId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("RelatedTo");
+
+                    b.Navigation("Task");
+                });
+
+            modelBuilder.Entity("TaskManager.Core.Entities.TaskItem", b =>
+                {
+                    b.Navigation("RelatedTasks");
+
+                    b.Navigation("Subtasks");
                 });
 #pragma warning restore 612, 618
         }
