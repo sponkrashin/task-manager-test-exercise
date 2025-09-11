@@ -69,13 +69,13 @@ public class TaskRepository : ITaskRepository
 
     public async Task<bool> Delete(Guid id, CancellationToken cancellationToken)
     {
-        var item = await this.databaseContext.Tasks.FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
-        if (item is null)
+        var task = await this.databaseContext.Tasks.FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
+        if (task is null)
         {
             return false;
         }
 
-        this.databaseContext.Tasks.Remove(item);
+        this.databaseContext.Tasks.Remove(task);
         await this.databaseContext.SaveChangesAsync(cancellationToken);
 
         return true;
@@ -100,6 +100,26 @@ public class TaskRepository : ITaskRepository
         await this.databaseContext.TaskRelationships.AddAsync(entity, cancellationToken);
         await this.databaseContext.SaveChangesAsync(cancellationToken);
 
+        entity = await this.databaseContext.TaskRelationships
+            .AsNoTracking()
+            .Include(x => x.Task)
+            .Include(x => x.RelatedTo)
+            .FirstAsync(x => x.TaskId == taskId && x.RelatedToId == relatedToId, cancellationToken);
         return entity.ToModel();
+    }
+
+    public async Task<bool> DeleteRelationship(Guid taskId, Guid relatedToId, CancellationToken cancellationToken = default)
+    {
+        var relationship = await this.databaseContext.TaskRelationships
+            .FirstOrDefaultAsync(x => x.TaskId == taskId && x.RelatedToId == relatedToId, cancellationToken);
+        if (relationship is null)
+        {
+            return false;
+        }
+
+        this.databaseContext.TaskRelationships.Remove(relationship);
+        await this.databaseContext.SaveChangesAsync(cancellationToken);
+
+        return true;
     }
 }

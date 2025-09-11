@@ -69,16 +69,28 @@ public class TasksController(IMediator mediator) : ControllerBase
         return this.NoContent();
     }
 
-    [HttpPost("add-relationship")]
-    public async Task<IActionResult> AddRelationship([FromBody] AddRelationshipRequest request)
+    [HttpPost("{id:guid}/relationship/{relatedToId:guid}")]
+    public async Task<IActionResult> AddRelationship(Guid id, Guid relatedToId, [FromBody] AddRelationshipRequest request)
     {
         var command = new AddTaskRelationshipCommand
         {
-            TaskId = request.TaskId,
-            RelatedToId = request.RelatedToId,
+            TaskId = id,
+            RelatedToId = relatedToId,
             Relationship = request.Relationship,
         };
         var result = await mediator.Send(command, this.HttpContext.RequestAborted);
-        return this.Created((string?)null, result);
+        return this.Created((string?)null, result.ToDto());
+    }
+
+    [HttpDelete("{id:guid}/relationship/{relatedToId:guid}")]
+    public async Task<IActionResult> RemoveRelationship(Guid id, Guid relatedToId)
+    {
+        var command = new DeleteTaskRelationshipCommand
+        {
+            TaskId = id,
+            RelatedToId = relatedToId,
+        };
+        await mediator.Send(command, this.HttpContext.RequestAborted);
+        return this.NoContent();
     }
 }
