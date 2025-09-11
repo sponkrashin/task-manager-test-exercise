@@ -9,6 +9,7 @@ using TaskManager.Infrastructure.Entities;
 public class DatabaseContext : DbContext
 {
     public DbSet<TaskItem> Tasks { get; set; }
+    public DbSet<TaskRelationship> TaskRelationships { get; set; }
 
     public DatabaseContext(DbContextOptions<DatabaseContext> options) : base(options) {}
 

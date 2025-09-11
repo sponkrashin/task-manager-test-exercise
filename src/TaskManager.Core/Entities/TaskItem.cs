@@ -8,4 +8,10 @@ public class TaskItem
     public required string Assignee { get; set; }
     public TaskStatus Status { get; set; }
     public TaskPriority Priority { get; set; }
+
+    public TaskItem? Parent { get; set; }
+
+    public ICollection<TaskItem> Subtasks { get; set; } = [];
+
+    public ICollection<TaskRelationship> RelatedTasks { get; set; } = [];
 }
