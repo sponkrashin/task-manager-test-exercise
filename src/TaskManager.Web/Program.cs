@@ -12,9 +12,14 @@ builder.Services
     .AddInfrastructure(builder.Configuration);
 
 builder.Services.AddProblemDetails();
-builder.Services.AddTransient<ExceptionHandlingMiddleware>();
+
+builder.Services
+    .AddTransient<ExceptionHandlingMiddleware>()
+    .AddTransient<RequestLoggingMiddleware>();
 
 var app = builder.Build();
+
+app.UseMiddleware<RequestLoggingMiddleware>();
 
 if (app.Environment.IsDevelopment())
 {
