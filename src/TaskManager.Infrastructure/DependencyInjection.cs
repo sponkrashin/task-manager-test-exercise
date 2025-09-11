@@ -15,7 +15,9 @@ public static class DependencyInjection
         var connectionString = configuration.GetConnectionString("Default");
         services.AddNpgsql<DatabaseContext>(connectionString);
 
-        services.AddScoped<ITaskRepository, TaskRepository>();
+        services
+            .AddScoped<ITaskRepository, TaskRepository>()
+            .AddScoped<ITaskRelationshipRepository, TaskRelationshipRepository>();
 
         return services;
     }

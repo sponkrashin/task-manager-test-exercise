@@ -26,7 +26,7 @@ public class AddTaskRelationshipCommandValidator : AbstractValidator<AddTaskRela
     }
 }
 
-internal class AddTaskRelationshipCommandHandler(ITaskRepository repository) : IRequestHandler<AddTaskRelationshipCommand, TaskRelationshipReadModel>
+internal class AddTaskRelationshipCommandHandler(ITaskRelationshipRepository repository) : IRequestHandler<AddTaskRelationshipCommand, TaskRelationshipReadModel>
 {
     public async Task<TaskRelationshipReadModel> Handle(AddTaskRelationshipCommand request, CancellationToken cancellationToken)
     {
