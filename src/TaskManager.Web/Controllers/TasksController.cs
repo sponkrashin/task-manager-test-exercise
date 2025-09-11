@@ -5,7 +5,6 @@ using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
 using TaskManager.Application.Features.Tasks;
-using TaskManager.Core.Exceptions;
 using TaskManager.Web.Models;
 
 [ApiController]
@@ -32,25 +31,18 @@ public class TasksController(IMediator mediator) : ControllerBase
     [HttpGet("{id:guid}")]
     public async Task<IActionResult> GetById(Guid id)
     {
-        try
-        {
-            var query = new GetTaskByIdQuery(id);
-            var result = await mediator.Send(query, this.HttpContext.RequestAborted);
+        var query = new GetTaskByIdQuery(id);
+        var result = await mediator.Send(query, this.HttpContext.RequestAborted);
 
-            return this.Ok(new TaskDto
-            {
-                Id = result.Id,
-                Title = result.Title,
-                Author = result.Author,
-                Assignee = result.Assignee,
-                Status = result.Status,
-                Priority = result.Priority,
-            });
-        }
-        catch (NotFoundException ex)
+        return this.Ok(new TaskDto
         {
-            return this.NotFound(ex.Message);
-        }
+            Id = result.Id,
+            Title = result.Title,
+            Author = result.Author,
+            Assignee = result.Assignee,
+            Status = result.Status,
+            Priority = result.Priority,
+        });
     }
 
     [HttpPost]
@@ -71,38 +63,24 @@ public class TasksController(IMediator mediator) : ControllerBase
     [HttpPut("{id:guid}")]
     public async Task<IActionResult> Update(Guid id, [FromBody] UpdateTaskRequest request)
     {
-        try
+        var command = new UpdateTaskCommand
         {
-            var command = new UpdateTaskCommand
-            {
-                Id = id,
-                Title = request.Title,
-                Author = request.Author,
-                Assignee = request.Assignee,
-                Status = request.Status,
-                Priority = request.Priority,
-            };
-            await mediator.Send(command, this.HttpContext.RequestAborted);
-            return this.Accepted();
-        }
-        catch (NotFoundException ex)
-        {
-            return this.NotFound(ex.Message);
-        }
+            Id = id,
+            Title = request.Title,
+            Author = request.Author,
+            Assignee = request.Assignee,
+            Status = request.Status,
+            Priority = request.Priority,
+        };
+        await mediator.Send(command, this.HttpContext.RequestAborted);
+        return this.Accepted();
     }
 
     [HttpDelete("{id:guid}")]
     public async Task<IActionResult> Delete(Guid id)
     {
-        try
-        {
-            var command = new DeleteTaskCommand(id);
-            await mediator.Send(command, this.HttpContext.RequestAborted);
-            return this.NoContent();
-        }
-        catch (NotFoundException ex)
-        {
-            return this.NotFound(ex.Message);
-        }
+        var command = new DeleteTaskCommand(id);
+        await mediator.Send(command, this.HttpContext.RequestAborted);
+        return this.NoContent();
     }
 }

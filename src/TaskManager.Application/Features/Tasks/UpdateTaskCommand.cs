@@ -4,9 +4,9 @@ using FluentValidation;
 
 using MediatR;
 
+using TaskManager.Application.Exceptions;
 using TaskManager.Core.Entities;
 using TaskManager.Core.Interfaces;
-using TaskManager.Core.Exceptions;
 
 public record UpdateTaskCommand : IRequest
 {

@@ -2,9 +2,9 @@ namespace TaskManager.Application.Features.Tasks;
 
 using MediatR;
 
+using TaskManager.Application.Exceptions;
 using TaskManager.Application.Models;
 using TaskManager.Core.Interfaces;
-using TaskManager.Core.Exceptions;
 
 public record GetTaskByIdQuery(Guid Id) : IRequest<TaskReadModel>;
 

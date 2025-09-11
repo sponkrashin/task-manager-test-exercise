@@ -1,3 +1,3 @@
-﻿namespace TaskManager.Core.Exceptions;
+﻿namespace TaskManager.Application.Exceptions;
 
 public class NotFoundException(string message) : Exception(message);

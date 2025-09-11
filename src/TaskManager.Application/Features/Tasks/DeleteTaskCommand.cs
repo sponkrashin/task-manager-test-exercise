@@ -4,7 +4,7 @@ using FluentValidation;
 
 using MediatR;
 
-using TaskManager.Core.Exceptions;
+using TaskManager.Application.Exceptions;
 using TaskManager.Core.Interfaces;
 
 public record DeleteTaskCommand(Guid Id) : IRequest;
