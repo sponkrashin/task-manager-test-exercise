@@ -16,18 +16,20 @@ public record UpdateTaskCommand : IRequest
     public string Assignee { get; init; } = null!;
     public TaskStatus Status { get; init; }
     public TaskPriority Priority { get; init; }
+    public Guid? ParentId { get;  init; }
 }
 
 public class UpdateTaskCommendValidator : AbstractValidator<UpdateTaskCommand>
 {
     public UpdateTaskCommendValidator()
     {
-        this.RuleFor(x => x.Id).NotEmpty();
+        this.RuleFor(x => x.Id).NotNull().NotEqual(Guid.Empty);
         this.RuleFor(x => x.Title).NotEmpty().MaximumLength(250);
         this.RuleFor(x => x.Author).NotEmpty().MaximumLength(100);
         this.RuleFor(x => x.Assignee).NotEmpty().MaximumLength(100);
         this.RuleFor(x => x.Status).IsInEnum();
         this.RuleFor(x => x.Priority).IsInEnum();
+        this.RuleFor(x => x.ParentId).NotNull().NotEqual(Guid.Empty);
     }
 }
 
@@ -41,12 +43,27 @@ internal class UpdateTaskHandler(ITaskRepository repository) : IRequestHandler<U
             throw new NotFoundException($"Task with Id {request.Id} is not found");
         }
 
-        task.Title = request.Title;
-        task.Author = request.Author;
-        task.Assignee = request.Assignee;
-        task.Status = request.Status;
-        task.Priority = request.Priority;
+        var taskItem = new TaskItem
+        {
+            Id = request.Id,
+            Title = request.Title,
+            Author = request.Author,
+            Assignee = request.Assignee,
+            Status = request.Status,
+            Priority = request.Priority,
+        };
 
-        await repository.Update(task, cancellationToken);
+        if (request.ParentId is not null)
+        {
+            taskItem.Parent = new TaskItem
+            {
+                Id = request.ParentId!.Value,
+                Title = string.Empty,
+                Author = string.Empty,
+                Assignee = string.Empty,
+            };
+        }
+
+        await repository.Update(taskItem, cancellationToken);
     }
 }

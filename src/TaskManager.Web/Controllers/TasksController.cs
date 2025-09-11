@@ -38,6 +38,7 @@ public class TasksController(IMediator mediator) : ControllerBase
             Assignee = request.Assignee,
             Status = request.Status,
             Priority = request.Priority,
+            ParentId = request.ParentId,
         };
         var result = await mediator.Send(command, this.HttpContext.RequestAborted);
 
@@ -56,6 +57,7 @@ public class TasksController(IMediator mediator) : ControllerBase
             Assignee = request.Assignee,
             Status = request.Status,
             Priority = request.Priority,
+            ParentId = request.ParentId,
         };
         await mediator.Send(command, this.HttpContext.RequestAborted);
         return this.NoContent();

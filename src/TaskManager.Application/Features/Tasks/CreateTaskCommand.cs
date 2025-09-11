@@ -14,6 +14,7 @@ public record CreateTaskCommand : IRequest<Guid>
     public string Assignee { get; init; } = null!;
     public TaskStatus Status { get; init; }
     public TaskPriority Priority { get; init; }
+    public Guid? ParentId { get; init; }
 }
 
 public class CreateTaskCommendValidator : AbstractValidator<CreateTaskCommand>
@@ -25,6 +26,7 @@ public class CreateTaskCommendValidator : AbstractValidator<CreateTaskCommand>
         this.RuleFor(x => x.Assignee).NotEmpty().MaximumLength(100);
         this.RuleFor(x => x.Status).IsInEnum();
         this.RuleFor(x => x.Priority).IsInEnum();
+        this.RuleFor(x => x.ParentId).NotNull().NotEqual(Guid.Empty);
     }
 }
 
@@ -39,6 +41,15 @@ internal class CreateTaskHandler(ITaskRepository repository) : IRequestHandler<C
             Assignee = request.Assignee,
             Status = request.Status,
             Priority = request.Priority,
+            Parent = request.ParentId is not null
+                ? new TaskItem
+                {
+                    Id = request.ParentId!.Value,
+                    Title = string.Empty,
+                    Author = string.Empty,
+                    Assignee = string.Empty,
+                }
+                : null,
         };
 
         var createdEntity = await repository.Add(task, cancellationToken);

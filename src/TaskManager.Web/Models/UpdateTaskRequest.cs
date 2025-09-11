@@ -9,4 +9,5 @@ public record UpdateTaskRequest
     public string Assignee { get; set; } = null!;
     public TaskStatus Status { get; set; }
     public TaskPriority Priority { get; set; }
+    public Guid? ParentId { get; set; }
 }
