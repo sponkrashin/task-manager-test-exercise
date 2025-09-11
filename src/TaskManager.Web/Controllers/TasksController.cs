@@ -5,6 +5,7 @@ using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
 using TaskManager.Application.Features.Tasks;
+using TaskManager.Web.Mapping;
 using TaskManager.Web.Models;
 
 [ApiController]
@@ -12,20 +13,11 @@ using TaskManager.Web.Models;
 public class TasksController(IMediator mediator) : ControllerBase
 {
     [HttpGet]
-    public async Task<IActionResult> GetAll()
+    public async Task<IActionResult> GetAllMetadata()
     {
-        var query = new GetAllTasksQuery();
+        var query = new GetAllTasksMetadataQuery();
         var result = await mediator.Send(query, this.HttpContext.RequestAborted);
-
-        return this.Ok(result.Select(x => new TaskDto
-        {
-            Id = x.Id,
-            Title = x.Title,
-            Author = x.Author,
-            Assignee = x.Assignee,
-            Status = x.Status,
-            Priority = x.Priority,
-        }));
+        return this.Ok(result.Select(x => x.ToMetadataDto()));
     }
 
     [HttpGet("{id:guid}")]
@@ -33,16 +25,7 @@ public class TasksController(IMediator mediator) : ControllerBase
     {
         var query = new GetTaskByIdQuery(id);
         var result = await mediator.Send(query, this.HttpContext.RequestAborted);
-
-        return this.Ok(new TaskDto
-        {
-            Id = result.Id,
-            Title = result.Title,
-            Author = result.Author,
-            Assignee = result.Assignee,
-            Status = result.Status,
-            Priority = result.Priority,
-        });
+        return this.Ok(result.ToDto());
     }
 
     [HttpPost]
@@ -57,7 +40,9 @@ public class TasksController(IMediator mediator) : ControllerBase
             Priority = request.Priority,
         };
         var result = await mediator.Send(command, this.HttpContext.RequestAborted);
-        return this.Accepted(result);
+
+        var linkToGetByIdEndpoint = this.Url.Action(nameof(this.GetById), new { id = result });
+        return this.Created(linkToGetByIdEndpoint, result);
     }
 
     [HttpPut("{id:guid}")]
@@ -73,7 +58,7 @@ public class TasksController(IMediator mediator) : ControllerBase
             Priority = request.Priority,
         };
         await mediator.Send(command, this.HttpContext.RequestAborted);
-        return this.Accepted();
+        return this.NoContent();
     }
 
     [HttpDelete("{id:guid}")]

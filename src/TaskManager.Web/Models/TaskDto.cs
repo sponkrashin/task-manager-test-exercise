@@ -10,4 +10,8 @@ public record TaskDto
     public string Assignee { get; set; } = null!;
     public TaskStatus Status { get; set; }
     public TaskPriority Priority { get; set; }
+
+    public TaskMetadataDto? Parent { get; set; }
+    public IEnumerable<TaskMetadataDto> Subtasks { get; set; } = [];
+    public IEnumerable<TaskRelationshipDto> RelatedTasks { get; set; } = [];
 }

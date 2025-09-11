@@ -41,7 +41,7 @@ internal class CreateTaskHandler(ITaskRepository repository) : IRequestHandler<C
             Priority = request.Priority,
         };
 
-        await repository.AddAsync(task, cancellationToken);
-        return task.Id;
+        var createdEntity = await repository.Add(task, cancellationToken);
+        return createdEntity.Id;
     }
 }

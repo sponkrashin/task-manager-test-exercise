@@ -5,9 +5,13 @@ using TaskManager.Core.Entities;
 public record TaskReadModel
 {
     public Guid Id { get; set; }
-    public string Title { get; set; } = null!;
-    public string Author { get; set; } = null!;
-    public string Assignee { get; set; } = null!;
+    public required string Title { get; set; }
+    public required string Author { get; set; }
+    public required string Assignee { get; set; }
     public TaskStatus Status { get; set; }
     public TaskPriority Priority { get; set; }
+
+    public TaskReadModel? Parent { get; set; }
+    public IEnumerable<TaskReadModel> Subtasks { get; set; } = [];
+    public IEnumerable<TaskRelationshipReadModel> RelatedTasks { get; set; } = [];
 }
