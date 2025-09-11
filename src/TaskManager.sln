@@ -36,7 +36,7 @@ Global
 		{91CDDF27-FB97-4E44-A908-8C438C4D9EEE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{91CDDF27-FB97-4E44-A908-8C438C4D9EEE}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{91CDDF27-FB97-4E44-A908-8C438C4D9EEE}.Release|Any CPU.Build.0 = Release|Any CPU
-		lobalSection
+	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
