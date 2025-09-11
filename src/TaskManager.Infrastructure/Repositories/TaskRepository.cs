@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using TaskManager.Core.Entities;
 using TaskManager.Core.Interfaces;
 using TaskManager.Infrastructure.Data;
+using TaskManager.Infrastructure.Mapping;
 
 public class TaskRepository : ITaskRepository
 {
@@ -15,28 +16,38 @@ public class TaskRepository : ITaskRepository
         this.databaseContext = databaseContext;
     }
 
-    public async Task<List<TaskItem>> GetAllAsync(CancellationToken cancellationToken)
+    public async Task<IEnumerable<TaskItem>> GetAllMetadata(CancellationToken cancellationToken)
     {
-        return await this.databaseContext.Tasks
+        var entities = await this.databaseContext.Tasks
             .AsNoTracking()
-            .ToListAsync(cancellationToken);
+            .ToArrayAsync(cancellationToken);
+        return entities.Select(x => x.ToTaskItem());
     }
 
-    public Task<TaskItem?> GetByIdAsync(Guid id, CancellationToken cancellationToken)
+    public async Task<TaskItem?> GetById(Guid id, CancellationToken cancellationToken)
     {
-        return this.databaseContext.Tasks
+        var entity = await this.databaseContext.Tasks
             .AsNoTracking()
+            .Include(x => x.Parent)
+            .Include(x => x.Subtasks)
+            .Include(x => x.RelatedTasks!)
+            .ThenInclude(x => x.RelatedTo)
             .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
+        return entity?.ToTaskItem(true);
     }
 
-    public async Task<TaskItem> AddAsync(TaskItem task, CancellationToken cancellationToken)
+    public async Task<TaskItem> Add(TaskItem task, CancellationToken cancellationToken)
     {
-        await this.databaseContext.Tasks.AddAsync(task, cancellationToken);
+        var entity = task.ToEntity();
+        entity.Id = Guid.Empty;
+
+        await this.databaseContext.Tasks.AddAsync(entity, cancellationToken);
         await this.databaseContext.SaveChangesAsync(cancellationToken);
-        return task;
+
+        return entity.ToTaskItem();
     }
 
-    public async Task<TaskItem?> UpdateAsync(TaskItem task, CancellationToken cancellationToken)
+    public async Task<TaskItem?> Update(TaskItem task, CancellationToken cancellationToken)
     {
         var existingTask = await this.databaseContext.Tasks
             .FirstOrDefaultAsync(x => x.Id == task.Id, cancellationToken);
@@ -53,10 +64,10 @@ public class TaskRepository : ITaskRepository
 
         await this.databaseContext.SaveChangesAsync(cancellationToken);
 
-        return existingTask;
+        return existingTask.ToTaskItem();
     }
 
-    public async Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken)
+    public async Task<bool> Delete(Guid id, CancellationToken cancellationToken)
     {
         var item = await this.databaseContext.Tasks.FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
         if (item is null)

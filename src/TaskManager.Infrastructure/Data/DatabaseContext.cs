@@ -4,7 +4,7 @@ using System.Reflection;
 
 using Microsoft.EntityFrameworkCore;
 
-using TaskManager.Core.Entities;
+using TaskManager.Infrastructure.Entities;
 
 public class DatabaseContext : DbContext
 {
